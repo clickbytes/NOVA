@@ -1,0 +1,13 @@
+Passed 23979 assertions; max absolute numeric deviation 9.663381206337363e-13
+uniform 5 {"position":10,"velocity":2,"acceleration":0,"time":5,"interval":1,"expected":10,"error":0} {"reads":25,"operations":15,"writes":10}
+uniform 10 {"position":10,"velocity":2,"acceleration":0,"time":5,"interval":0.5,"expected":10,"error":0} {"reads":50,"operations":30,"writes":20}
+uniform 50 {"position":9.999999999999996,"velocity":2,"acceleration":0,"time":4.999999999999998,"interval":0.1,"expected":9.999999999999996,"error":0} {"reads":250,"operations":150,"writes":100}
+uniform 500 {"position":9.999999999999876,"velocity":2,"acceleration":0,"time":4.999999999999938,"interval":0.01,"expected":9.999999999999876,"error":0} {"reads":2500,"operations":1500,"writes":1000}
+euler 5 {"position":30,"velocity":12,"acceleration":2,"time":5,"interval":1,"expected":35,"error":-5} {"reads":40,"operations":25,"writes":15}
+euler 10 {"position":32.5,"velocity":12,"acceleration":2,"time":5,"interval":0.5,"expected":35,"error":-2.5} {"reads":80,"operations":50,"writes":30}
+euler 50 {"position":34.5,"velocity":11.999999999999991,"acceleration":2,"time":4.999999999999998,"interval":0.1,"expected":34.99999999999998,"error":-0.4999999999999787} {"reads":400,"operations":250,"writes":150}
+euler 500 {"position":34.94999999999967,"velocity":11.999999999999831,"acceleration":2,"time":4.999999999999938,"interval":0.01,"expected":34.999999999999254,"error":-0.04999999999958504} {"reads":4000,"operations":2500,"writes":1500}
+corrected 5 {"position":35,"velocity":12,"acceleration":2,"time":5,"interval":1,"expected":35,"error":0} {"reads":50,"operations":40,"writes":15}
+corrected 10 {"position":35,"velocity":12,"acceleration":2,"time":5,"interval":0.5,"expected":35,"error":0} {"reads":100,"operations":80,"writes":30}
+corrected 50 {"position":35.00000000000001,"velocity":11.999999999999991,"acceleration":2,"time":4.999999999999998,"interval":0.1,"expected":34.99999999999998,"error":2.842170943040401e-14} {"reads":500,"operations":400,"writes":150}
+corrected 500 {"position":34.99999999999965,"velocity":11.999999999999831,"acceleration":2,"time":4.999999999999938,"interval":0.01,"expected":34.999999999999254,"error":3.979039320256561e-13} {"reads":5000,"operations":4000,"writes":1500}

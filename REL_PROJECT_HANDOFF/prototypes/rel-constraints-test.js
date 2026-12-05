@@ -1,0 +1,6 @@
+const R=require('./rel-constraints-core'),E=require('./rel-constraints-examples');
+let seed=1234567;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+function brute(p){let a=[];function go(i){if(i===p.n)return R.verify(p,a);for(let v of p.values){a[i]=v;if(go(i+1))return true}return false}return go(0)}
+let cases=[E.schedule(5),E.schedule(4),E.schedule(5,true),E.colors(3),E.colors(2),E.parity()];
+for(let i=0;i<200;i++){let vals=['0','1','2'],n=3+Math.floor(rand()*3),names=Array.from({length:n},(_,i)=>'X'+i),lines=['VALUES '+vals.join(' '),...names.map(a=>'ENTITY '+a)];let k=0;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(rand()<.7){let r='r'+k++;lines.push('DEFINE '+r+' = '+vals.flatMap(a=>vals.filter(()=>rand()<.5).map(b=>a+':'+b)).join(' '),names[a]+' '+r+' '+names[b]);}for(let a of names)if(rand()<.3)lines.push('ALLOW '+a+' '+vals.filter(()=>rand()<.7).join(' '));cases.push(lines.join('\n'));}
+for(let s of cases){let p=R.parse(s),b=brute(p);for(let c of [false,true]){let r=R.solve(p,c);if(r.status!==(b?'SAT':'UNSAT')||(b&&!r.verified))throw Error('Mismatch\n'+s);}}console.log(cases.length+' przypadków, '+cases.length*2+' zgodnych wyników z enumeracją.');

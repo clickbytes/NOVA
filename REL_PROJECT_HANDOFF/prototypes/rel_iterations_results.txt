@@ -1,0 +1,34 @@
+M2 paths, signed, support: (1125899906842624, 0, True)
+one key: junction contexts [0, 1] target contexts [1]
+exclusive keys: junction [1, 2] both reachable False A reachable True
+independent n, explicit states, explicit checks, end count, symbolic checks, final nodes, live all, allocated, apply cache misses
+4 31 30 16 8 0 4 14 27
+8 511 510 256 16 0 8 30 55
+12 8191 8190 4096 24 0 12 46 83
+16 131071 131070 65536 32 0 16 62 111
+50 None None 1125899906842624 100 0 50 198 349
+equality n, interleaved (live, allocated, calls), grouped (live, allocated, calls)
+4 (12, 46, 61) (45, 97, 106)
+8 (24, 140, 171) (765, 1545, 1562)
+12 (36, 282, 329) (12285, 24593, 24618)
+16 (48, 472, 535) (196605, 393241, 393274)
+Hamilton n, graph, explicit states, explicit checks, symbolic checks, all live, allocated, full path exists
+5 complete 33 132 32 13 97 True
+5 star 5 8 8 19 36 False
+8 complete 449 3143 98 22 361 True
+8 star 8 14 14 43 84 False
+12 complete 11265 123915 242 34 979 True
+12 star 12 22 22 89 176 False
+Hamilton seeded random graphs (n=10,p=.28), symbolic witness:
+0 7 4 33 59 None 15 4
+1 17 260 157 1308 [0, 9, 1, 6, 2, 5, 4, 3, 7, 8] 254 10
+2 10 13 64 144 None 83 6
+3 11 33 101 314 None 149 8
+4 14 71 84 310 None 216 9
+Hamilton connected random graphs (n=12, tree plus p=.12 extra edges):
+0 20 782 556 5488 [0, 5, 10, 11, 9, 7, 8, 4, 2, 1, 3, 6] 368 12
+1 19 310 358 2625 None 325 10
+2 14 47 139 346 None 176 8
+3 15 76 181 836 None 220 9
+4 18 163 262 1518 None 353 11
+complete witness 12 [0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1] 1331 12

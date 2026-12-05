@@ -1,0 +1,13 @@
+Primitive: 1110; library: 13
+half {"gates":7,"expressions":["T(T(T(A, A), B), T(T(B, B), A))","T(T(A, B), T(A, B))"],"checks":256}
+fullPlain {"gates":17,"expressions":["T(T(T(T(T(A, A), B), T(T(B, B), A)), T(C, C)), T(T(T(T(B, B), T(A, A)), T(A, B)), C))","T(T(T(T(A, C), T(A, B)), A), T(B, C))"],"checks":65536}
+fullLib {"gates":23,"expressions":["R0110(R0110(A, B), C)","R1001(R0010(R0110(B, C), A), R1000(B, C))"],"checks":917504}
+Verified cases: rows=20, add=87508, multiply=2048, power=338; total=89914
+add 13 7 linear 20 {"gates":68,"cells":4,"calls":0,"innerCalls":0}
+add 13 7 binary 20 {"gates":68,"cells":4,"calls":0,"innerCalls":0}
+multiply 13 31 linear 403 {"gates":4063,"cells":239,"calls":31,"innerCalls":0}
+multiply 13 31 binary 403 {"gates":986,"cells":58,"calls":9,"innerCalls":0}
+power 3 20 linear 3486784401 {"gates":16252,"cells":956,"calls":20,"innerCalls":60}
+power 3 20 binary 3486784401 {"gates":13294,"cells":782,"calls":6,"innerCalls":51}
+power 2 64 linear 18446744073709551616 {"gates":70720,"cells":4160,"calls":64,"innerCalls":128}
+power 2 64 binary 18446744073709551616 {"gates":36550,"cells":2150,"calls":7,"innerCalls":71}

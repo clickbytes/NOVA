@@ -1,0 +1,5 @@
+Porównanie z niezależnym domknięciem: 4352 celów; 808 osiągalnych, 3544 nieosiągalnych.
+Dodatkowo: 256 celów z biblioteką, wszystkie zweryfikowane.
+0110 bez biblioteki: 5 5 z biblioteką: 1 5 rozwinięte: 5
+01101001 bez biblioteki: 14 12 z biblioteką: 2 10 rozwinięte: 20
+00010111 bez biblioteki: 6 6 z biblioteką: 4 16 rozwinięte: 68
