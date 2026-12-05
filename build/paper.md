@@ -19,6 +19,7 @@ REL research team
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
+| [D-0002](../decisions/D-0002.md) | Adopt a falsifiable, bounded REL modeling hypothesis | 2026-12-05 |
 
 ## 2. Claims and their evidence
 
@@ -28,6 +29,13 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | --- | --- | --- | --- | --- | --- |
 | [C-0001](../claims/C-0001.md) | CM2 halting is undecidable for the instruction set defined by Dudenhefner (2022) | theorem | reported | known | found |
 | [C-0002](../claims/C-0002.md) | Every Dudenhefner CM2 machine has an effective step-preserving translation into the REL counter source format | theorem | derived | reformulation | found in part |
+| [C-0003](../claims/C-0003.md) | One frozen REL core can faithfully model preregistered cases across domains | conjecture | open | unknown | not compared |
+| [C-0004](../claims/C-0004.md) | REL reuses the same core semantics across the selected pilot domains | conjecture | open | unknown | not compared |
+| [C-0005](../claims/C-0005.md) | REL pilot outputs and declared invariants match independent references | conjecture | open | unknown | not compared |
+| [C-0006](../claims/C-0006.md) | Independent references specify the intended behavior of pilot cases | assumption | assumed | unknown | not compared |
+| [C-0007](../claims/C-0007.md) | Pilot encodings and invariants capture the behavior being compared | assumption | assumed | unknown | not compared |
+| [C-0008](../claims/C-0008.md) | Pilot cost accounting can attribute complete representation and execution costs | assumption | assumed | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | A tenfold byte reduction is reached in three pilot domain families | conjecture | open | unknown | not compared |
 
 ## 3. What is open
 
@@ -35,4 +43,5 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0009](../questions/Q-0009.md) | Which current REL prototypes share a precise core semantics suitable for a frozen baseline? | proposed | data | Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementati… |
+| [Q-0010](../questions/Q-0010.md) | Can one frozen REL core faithfully model five cases in each of three domains? | proposed | data | After Q-0009 defines the candidate core and T-0003 selects the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical sp… |

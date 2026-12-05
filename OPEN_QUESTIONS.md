@@ -4,14 +4,25 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0001 · What is the hypothesis, stated so that an observation could refute it?
+## Q-0009 · Which current REL prototypes share a precise core semantics suitable for a frozen baseline?
 
-**Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0009.md)
 
-**What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+**Blocks:** Q-0010
+
+**What would close it.** Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementation. For each existing prototype, classify the work as core, reusable definition, input/output adapter, or separate host computation. Close positively only for the precise subset whose behavior is specified and whose representative cases execute without hidden host-side model transitions. Otherwise close negatively with the exact boundary and the smallest missing semantics; do not add primitives as part of this audit.
+
+## Q-0010 · Can one frozen REL core faithfully model five cases in each of three domains?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0010.md)
+
+**Blocked by:** Q-0009
+
+**What would close it.** After Q-0009 defines the candidate core and T-0003 selects the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical specification, units, outputs, invariants, fixed tolerances, hard-to-compress cases, checksums, and the complete-cost categories in `analysis/REL_COMPARISON_PROTOCOL.md`. Record the iteration prediction before running the first case. Compare every output with its independent reference and publish all cases, including failures. Answer positively for fidelity/transfer only if all eligible cases match and no problem-specific core primitive or hidden host transition is required; answer negatively on a counterexample. Record the compactness result separately under C-0009 and report it as inconclusive if required costs are unavailable.
 
 ## Settled
 
+- [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Does the snapshot executor implement order-independent simultaneous swaps? · answered by I-0001
 - [Q-0003](questions/Q-0003.md) · Can a finite relation encode the counter zero test without host branching? · answered by I-0002
 - [Q-0004](questions/Q-0004.md) · Can a fixed instruction table be expanded into conditional AST transitions? · answered by I-0003

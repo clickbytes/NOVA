@@ -5,7 +5,9 @@ This is a research compendium. What the project knows is held in records, one fi
 
 ## What the project proposes
 
-The statement of the hypothesis is not written yet.
+The candidate hypothesis is that one small, fixed REL core, with the same domain-independent semantics across a preregistered pilot, can represent and execute selected models from at least three domain families while preserving their specified outputs and declared invariants against independent references, without adding problem-specific core primitives during the pilot. The pilot is limited to five preregistered examples per family. It does not claim that every model is representable, that a shorter representation runs faster, that REL makes new physical predictions, or that REL resolves P versus NP.
+
+Transfer, fidelity, and compactness are separate sub-hypotheses in [C-0004](claims/C-0004.md), [C-0005](claims/C-0005.md), and [C-0009](claims/C-0009.md). A result for one does not imply a result for another. The umbrella is [C-0003](claims/C-0003.md).
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md).
 
@@ -15,12 +17,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- Last closed iteration: [I-0006](iterations/I-0006.md) Formalize and prove the finite counter compiler step simulation
-  - Question: [Q-0007](questions/Q-0007.md) Can the compiler be proved to preserve each two-counter machine step?
-  - Decision: The proof establishes one-step correspondence for every valid finite instruction array and valid abstract natural-number configuration, conditional on the specified AST semantics and compiler construction.
+- Last closed iteration: [I-0007](iterations/I-0007.md) Formulate the initial REL research hypothesis
+  - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
+  - Decision: D-0002 adopts the initial formulation and answers Q-0001.
   - Direction of its changes: neutral
-- Under way: [I-0007](iterations/I-0007.md) Formulate the initial REL research hypothesis · running · on the branch `version/0.1`
-- No question is open to be taken next.
+- Recommended next: [Q-0009](questions/Q-0009.md) Which current REL prototypes share a precise core semantics suitable for a frozen baseline?
+  - Needs: data
+  - To be worked on the branch `version/0.2`
 
 ## What has been overturned
 
@@ -28,17 +31,24 @@ Nothing has been refuted yet.
 
 ## What stands
 
-2 claims stand: 1 reported, 1 derived.
+9 claims stand: 3 assumed, 1 reported, 1 derived, 4 open.
 
 - [C-0001](claims/C-0001.md) · theorem, reported · Dudenhefner (2022) reports that the halting problem for CM2 machines with `inc_c` (increment and advance) and `dec_c q` (zero: advance; nonzero: decrement and jump to `q`) is undecidable.
 - [C-0002](claims/C-0002.md) · theorem, derived · For every finite Dudenhefner CM2 program and every configuration, the translation defined in the proof produces a valid REL counter-source program and configuration that preserve each transition and halting status.
+- [C-0003](claims/C-0003.md) · conjecture, open · For a preregistered pilot of five models in each of three domain families, one fixed finite REL core with domain-independent semantics can represent and execute every required model without adding problem-specific core primitives during th…
+- [C-0004](claims/C-0004.md) · conjecture, open · The same frozen REL core semantics and reusable domain definitions can represent all 15 preregistered pilot cases across combinatorial/relational models, classical mechanics, and the third family selected in T-0003, without adding a proble…
+- [C-0005](claims/C-0005.md) · conjecture, open · For every required case in the preregistered 15-case pilot, REL reproduces the independent reference outputs within the per-output tolerance fixed before execution and passes all declared invariants.
+- [C-0006](claims/C-0006.md) · assumption, assumed · For each eligible pilot case, its conventional reference implementation or concise mathematical specification represents the declared model behavior independently of the REL runtime, compiler, adapters, and implementation.
+- [C-0007](claims/C-0007.md) · assumption, assumed · Each pilot case's canonical input encoding, units, observable outputs, declared invariants, and preregistered tolerances specify all behavior relevant to its comparison.
+- [C-0008](claims/C-0008.md) · assumption, assumed · The pilot can account for each required representation and execution component in a declared category, including shared definitions, adapters, inputs, runtime/compiler setup, execution, memory, output recovery, and verification, without si…
+- [C-0009](claims/C-0009.md) · conjecture, open · For each of three selected pilot domain families, the median across five cases of the conventional-reference to REL amortized complete-package UTF-8 byte ratio is at least 10, with adapters and shared definitions included.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | T-0002 Document the REL language model and worked examples |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
+| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>T-0002 Document the REL language model and worked examples<br>T-0004 Run the pre-release suite and close version 0.1.0 |
+| author | T-0003 Choose the third domain family for the 15-case REL pilot |
 
 ## Recent versions
 
