@@ -19,9 +19,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0007](questions/Q-0007.md) Can the compiler be proved to preserve each two-counter machine step?
   - Decision: The proof establishes one-step correspondence for every valid finite instruction array and valid abstract natural-number configuration, conditional on the specified AST semantics and compiler construction.
   - Direction of its changes: neutral
-- Recommended next: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Needs: author
-  - To be worked on the branch `version/0.2`
+- Under way: [I-0007](iterations/I-0007.md) Formulate the initial REL research hypothesis · running · on the branch `version/0.1`
+- No question is open to be taken next.
 
 ## What has been overturned
 

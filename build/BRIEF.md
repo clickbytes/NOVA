@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 2: 1 reported, 1 derived |
 | Questions | 1 open or proposed, of 8 |
 | Decisions | 1 in force, 0 superseded |
-| Iterations | 6: 6 closed |
+| Iterations | 7: 1 running, 6 closed |
 | Sources | 1: 1 fulltext |
 | Open tasks | 2, of which 1 wait for a decision or for someone outside |
 | Changes, by the way each cut | 0 against, 0 for, 1 neutral |
@@ -33,7 +33,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0007](../iterations/I-0007.md) · running · Formulate the initial REL research hypothesis · on Q-0001
 
 ## What waits for a decision or for someone outside
 
