@@ -73,6 +73,27 @@ def main():
         )
     lines.extend([
         "",
+        f"Source commit: {performance['source_commit']}; harness binary SHA-256: {performance['binary_sha256']}.",
+        "",
+        "| Workload memory and counts per measurement | Bytecode file bytes (sum) | Native program bytes (sum) | State bytes (sum) | Entity slots used/free per case | Relation slots used/free per case | Searches | Allocations | Unreachable entities | State bytes per occupied entity/relation |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for name, workload in performance["workloads"].items():
+        m = workload["metrics"]
+        count = case_counts[name]
+        entity_pair = f"{m['entity_slots_used_sum']['median']/count:.2f} / {m['entity_slots_free_sum']['median']/count:.2f}"
+        relation_pair = f"{m['relation_slots_used_sum']['median']/count:.2f} / {m['relation_slots_free_sum']['median']/count:.2f}"
+        bytes_pair = f"{m['mean_bytes_per_occupied_entity_milli']['median']/1000:.2f} / {m['mean_bytes_per_occupied_relation_milli']['median']/1000:.2f}"
+        lines.append(
+            f"| {name} | {fmt(m['bytecode_file_bytes_sum']['median'])} | {fmt(m['native_program_bytes_sum']['median'])} | {fmt(m['state_bytes_sum']['median'])} | {entity_pair} | {relation_pair} | {fmt(m['searches']['median'])} | {fmt(m['allocations']['median'])} | {fmt(m['unreachable_entities']['median'])} | {bytes_pair} |"
+        )
+    lines.extend([
+        "",
+        "Bytes per occupied entity and relation divide the fixed state size by each nonzero occupancy and average over nonempty cases. The relation array is fixed-size, so these are amortized state-footprint ratios, not dynamic allocation sizes.",
+        "",
+    ])
+    lines.extend([
+        "",
         "The load stage reads bytecode and the prepared initial state from a temporary sequential workload file; filesystem cache may be warm. Construction includes workload construction and bytecode-image encoding. Initialization copies the same prepared initial state to each executor. Each engine's execution was timed separately. Verification times a final canonical state comparison; step-by-step comparisons are part of the conformance run, not charged to either engine's execution time.",
         "",
         "The complete per-workload memory and cost distributions are in [`ASM002_PERFORMANCE.json`](ASM002_PERFORMANCE.json). They report portable bytecode-file bytes, decoded native program bytes, state bytes, occupied/free entity and relation slots, bytes per occupied entity and relation, searches, allocations, unreachable entities, and the five timing stages above.",

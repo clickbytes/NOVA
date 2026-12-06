@@ -13,15 +13,14 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.2.0**, in progress, draft: this is not a release. The last released version is 0.1.0, on 2026-12-05.
+**Version 0.2.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0007](iterations/I-0007.md) Formulate the initial REL research hypothesis
-  - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Decision: D-0002 adopts the initial formulation and answers Q-0001.
+- Last closed iteration: [I-0008](iterations/I-0008.md) Test semantic agreement between independent C17 and x86-64 Assembly REL executors
+  - Question: [Q-0011](questions/Q-0011.md) Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine?
+  - Decision: D-0005 accepts ASM-002 as a bounded empirical conformance result.
   - Direction of its changes: neutral
-- Under way: [I-0008](iterations/I-0008.md) Test semantic agreement between independent C17 and x86-64 Assembly REL executors · running · on the branch `version/0.2`
 - Recommended next: [Q-0009](questions/Q-0009.md) Which current REL prototypes share a precise core semantics suitable for a frozen baseline?
   - Needs: data
   - To be worked on the branch `version/0.3`
@@ -32,7 +31,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-9 claims stand: 3 assumed, 1 reported, 1 derived, 4 open.
+13 claims stand: 3 assumed, 1 reported, 4 checked, 1 derived, 4 open.
 
 - [C-0001](claims/C-0001.md) · theorem, reported · Dudenhefner (2022) reports that the halting problem for CM2 machines with `inc_c` (increment and advance) and `dec_c q` (zero: advance; nonzero: decrement and jump to `q`) is undecidable.
 - [C-0002](claims/C-0002.md) · theorem, derived · For every finite Dudenhefner CM2 program and every configuration, the translation defined in the proof produces a valid REL counter-source program and configuration that preserve each transition and halting status.
@@ -43,17 +42,22 @@ Nothing has been refuted yet.
 - [C-0007](claims/C-0007.md) · assumption, assumed · Each pilot case's canonical input encoding, units, observable outputs, declared invariants, and preregistered tolerances specify all behavior relevant to its comparison.
 - [C-0008](claims/C-0008.md) · assumption, assumed · The pilot can account for each required representation and execution component in a declared category, including shared definitions, adapters, inputs, runtime/compiler setup, execution, memory, output recovery, and verification, without si…
 - [C-0009](claims/C-0009.md) · conjecture, open · For each of three selected pilot domain families, the median across five cases of the conventional-reference to REL amortized complete-package UTF-8 byte ratio is at least 10, with adapters and shared definitions included.
+- [C-0010](claims/C-0010.md) · computation, checked · On 2026-12-06, the independent C17 and x86-64 Assembly step functions had zero canonical-state divergences across 20,000 newly generated, bytecode-validated programs from SplitMix64 seed `20261206`.
+- [C-0011](claims/C-0011.md) · computation, checked · On 2026-12-06, for all 256 pairs `A,B ∈ [0,15]`, the test initialized `A+B` input entities and attempted to allocate `B` result entities under the 32-entity limit.
+- [C-0012](claims/C-0012.md) · computation, checked · On 2026-12-06, the six-instruction backend matched independent results for 32 unary increment/decrement cases, two conditional cases, 16 two-counter CM2 initial configurations, and all 4,608 directed three-vertex reachability queries.
+- [C-0013](claims/C-0013.md) · computation, checked · On 2026-12-06, each of five fresh Linux x86-64 processes performed 10 warmups and 100 measured repetitions for each of five workloads, yielding 500 samples per workload.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>Q-0011 Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine?<br>T-0002 Document the REL language model and worked examples |
+| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>Q-0012 Can two-edge relational chains be evaluated without adding REL instructions?<br>T-0002 Document the REL language model and worked examples |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.2.0 | 2026-12-06 | [I-0008](iterations/I-0008.md) | Q-0011 Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine? | D-0005 accepts ASM-002 as a bounded empirical conformance result. | no | neutral | [v0.2.0](https://github.com/clickbytes/NOVA/tree/v0.2.0) | [notes](https://github.com/clickbytes/NOVA/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-05 | [I-0001](iterations/I-0001.md) | Q-0002 Does the snapshot executor implement order-independent simultaneous swaps? | The result supports order-independent simultaneous assignment for existing fields in this executor. | yes | neutral | [v0.1.0](https://github.com/clickbytes/NOVA/tree/v0.1.0) | [notes](https://github.com/clickbytes/NOVA/releases/tag/v0.1.0) |
 
 ## What to read

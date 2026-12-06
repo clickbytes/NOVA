@@ -20,11 +20,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical specification, units, outputs, invariants, fixed tolerances, hard-to-compress cases, checksums, and the complete-cost categories in `analysis/REL_COMPARISON_PROTOCOL.md`. Record the iteration prediction before running the first case. Compare every output with its independent reference and publish all cases, including failures. Answer positively for fidelity/transfer only if all eligible cases match and no problem-specific core primitive or hidden host transition is required; answer negatively on a counterexample. Record the compactness result separately under C-0009 and report it as inconclusive if required costs are unavailable.
 
-## Q-0011 · Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine?
+## Q-0012 · Can two-edge relational chains be evaluated without adding REL instructions?
 
-**Status:** open · **Needs:** data · [record](questions/Q-0011.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0012.md)
 
-**What would close it.** Freeze the semantics and bytecode before implementation. Compare independent outcomes for all six opcodes, invalid bytecode, allocation failure, budget exhaustion, natural program exhaustion, HALT, and repeated terminal steps. Compare canonical C and ASM state after every step: PC, registers, entity identities, relations, status, instruction counters, and costs. Run the 256 addition pairs, the listed unary, conditional, CM2 and graph workloads against independent oracles, and exactly 20,000 generated programs using SplitMix64 seed `20261206`. Publish actual step-comparison counts, opcode and branch coverage, and the smallest counterexample for each divergence. ASM-002 closes positively only if every required case passes, all generated comparisons agree, both sanitizers pass on C, the separate Assembly ABI review passes, the benchmark and memory measurements are reported, and Linux x86-64 CI is added. Otherwise preserve failures, close negatively or inconclusively according to the observed failure, and do not start ASM-003. The unavailable original archive and seed remain unverified; its reported 20,000 programs and 90,012 comparisons are not evidence for this campaign.
+**What would close it.** Represent three entities and two relation labels. Each entity-label cell contains no target or one of the three entities, giving 64 possible partial functions per label. Test all 64 × 64 relation pairs and all nine start/goal pairs (36,864 queries) against an independent composition oracle. Compare C and Assembly state after every step. Close positively only if every query matches without a new instruction or hidden host transition; otherwise publish the smallest counterexample or resource limit and close negatively or inconclusively. Report bytecode, state memory, construction, execution, and verification costs.
 
 ## Settled
 
@@ -36,3 +36,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0006](questions/Q-0006.md) · Can conditional AST execution preserve counters beyond JavaScript safe integers? · answered by I-0005
 - [Q-0007](questions/Q-0007.md) · Can the compiler be proved to preserve each two-counter machine step? · answered by I-0006
 - [Q-0008](questions/Q-0008.md) · Does the REL compiler contain the standard CM2 instruction set under an effective translation? · answered by C-0002
+- [Q-0011](questions/Q-0011.md) · Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine? · answered by D-0005

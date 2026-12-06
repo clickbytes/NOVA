@@ -15,3 +15,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0007](../claims/C-0007.md) | Pilot encodings and invariants capture the behavior being compared | assumption | assumed | unknown | not compared |
 | [C-0008](../claims/C-0008.md) | Pilot cost accounting can attribute complete representation and execution costs | assumption | assumed | unknown | not compared |
 | [C-0009](../claims/C-0009.md) | A tenfold byte reduction is reached in three pilot domain families | conjecture | open | unknown | not compared |
+| [C-0010](../claims/C-0010.md) | C17 and x86-64 Assembly REL steps matched across the ASM-002 20,000-program campaign | computation | checked | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | The ASM-002 linked-entity addition test yielded 207 successes and 49 explicit capacity errors | computation | checked | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | The ASM-002 unary, conditional, CM2, and directed reachability workloads matched independent oracles | computation | checked | unknown | not compared |
+| [C-0013](../claims/C-0013.md) | ASM-002 collected 500 benchmark measurements per workload with separate execution and setup costs | computation | checked | unknown | not compared |

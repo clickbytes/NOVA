@@ -6,6 +6,7 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.2.0 | 2026-12-06 | [I-0008](iterations/I-0008.md) | Q-0011 Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine? | D-0005 accepts ASM-002 as a bounded empirical conformance result. | no | neutral | [v0.2.0](https://github.com/clickbytes/NOVA/tree/v0.2.0) | [notes](https://github.com/clickbytes/NOVA/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-05 | [I-0001](iterations/I-0001.md) | Q-0002 Does the snapshot executor implement order-independent simultaneous swaps? | The result supports order-independent simultaneous assignment for existing fields in this executor. | yes | neutral | [v0.1.0](https://github.com/clickbytes/NOVA/tree/v0.1.0) | [notes](https://github.com/clickbytes/NOVA/releases/tag/v0.1.0) |
 
-In progress: version 0.2.0, on the branch `version/0.2`; not released.
+No version is in progress.
