@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.2.0 (2026-12-06)
+
+- [neutral] ASM-002 replaces active prototype-engine development with a bounded C17/x86-64 Assembly conformance test; it records finite backend results without overturning historical prototype claims or the cross-domain hypothesis (D-0004, D-0005).
+
 ## 0.1.0 (2026-12-05)
 
 

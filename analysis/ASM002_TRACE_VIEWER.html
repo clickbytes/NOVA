@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASM-002 execution trace</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #101714; color: #e4eee8; }
+    body { max-width: 1080px; margin: 0 auto; padding: 28px 18px; }
+    h1 { margin-bottom: 4px; font-size: 1.6rem; } .muted { color: #a4b7aa; }
+    .note { border-left: 3px solid #78c89b; padding: 10px 13px; background: #1a2820; margin: 18px 0; }
+    .step { border: 1px solid #34463b; border-radius: 9px; margin: 14px 0; overflow: hidden; }
+    .step h2 { font-size: 1rem; background: #1b2922; margin: 0; padding: 9px 13px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; }
+    section { padding: 12px; min-width: 0; } section + section { border-left: 1px solid #34463b; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.55 ui-monospace, monospace; margin: 7px 0 0; color: #cde4d3; }
+    .match { color: #8de0aa; font-weight: 650; } .different { color: #ff9a82; font-weight: 650; }
+    #error { color: #ff9a82; white-space: pre-wrap; }
+    @media (max-width: 650px) { .pair { grid-template-columns: 1fr; } section + section { border-left: 0; border-top: 1px solid #34463b; } }
+  </style>
+</head>
+<body>
+  <h1>ASM-002 execution trace</h1>
+  <div class="muted">A read-only view of the C and x86-64 Assembly states emitted by the native harness.</div>
+  <div class="note">This page displays JSON. It does not parse bytecode or execute REL instructions. Serve this directory over HTTP so the browser can load <code>ASM002_TRACE.json</code>.</div>
+  <div id="error"></div>
+  <main id="trace"></main>
+  <script>
+    const show = value => JSON.stringify(value, null, 2);
+    fetch('./ASM002_TRACE.json').then(response => {
+      if (!response.ok) throw new Error(`Could not load trace JSON (${response.status}).`);
+      return response.json();
+    }).then(data => {
+      const root = document.querySelector('#trace');
+      for (const [index, pair] of data.steps.entries()) {
+        const same = JSON.stringify(pair.c) === JSON.stringify(pair.asm);
+        const card = document.createElement('article'); card.className = 'step';
+        const heading = document.createElement('h2'); heading.textContent = `Step ${index + 1} · `;
+        const verdict = document.createElement('span'); verdict.className = same ? 'match' : 'different'; verdict.textContent = same ? 'states match' : 'states differ';
+        heading.append(verdict); card.append(heading);
+        const pairView = document.createElement('div'); pairView.className = 'pair';
+        for (const [label, state] of [['C reference', pair.c], ['x86-64 Assembly', pair.asm]]) {
+          const section = document.createElement('section');
+          const title = document.createElement('strong'); title.textContent = label;
+          const pre = document.createElement('pre'); pre.textContent = show(state);
+          section.append(title, pre); pairView.append(section);
+        }
+        card.append(pairView); root.append(card);
+      }
+    }).catch(error => { document.querySelector('#error').textContent = error.message; });
+  </script>
+</body>
+</html>

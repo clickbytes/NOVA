@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 9: 3 assumed, 1 reported, 1 derived, 4 open |
-| Questions | 2 open or proposed, of 10 |
-| Decisions | 3 in force, 0 superseded |
-| Iterations | 7: 7 closed |
+| Claims | 13: 3 assumed, 1 reported, 4 checked, 1 derived, 4 open |
+| Questions | 3 open or proposed, of 12 |
+| Decisions | 5 in force, 0 superseded |
+| Iterations | 8: 8 closed |
 | Sources | 1: 1 fulltext |
 | Open tasks | 1, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 2 neutral |
 
 ## What has been overturned
 
@@ -31,6 +31,10 @@ Nothing yet.
 - [C-0007](../claims/C-0007.md) · assumption, assumed · Each pilot case's canonical input encoding, units, observable outputs, declared invariants, and preregistered tolerances specify all behavior relevant to its comparison.
 - [C-0008](../claims/C-0008.md) · assumption, assumed · The pilot can account for each required representation and execution component in a declared category, including shared definitions, adapters, inputs, runtime/compiler setup, execution, memory, output recovery, and verification, without silently omitting or d…
 - [C-0009](../claims/C-0009.md) · conjecture, open · For each of three selected pilot domain families, the median across five cases of the conventional-reference to REL amortized complete-package UTF-8 byte ratio is at least 10, with adapters and shared definitions included. Standalone totals are also reported.
+- [C-0010](../claims/C-0010.md) · computation, checked · On 2026-12-06, the independent C17 and x86-64 Assembly step functions had zero canonical-state divergences across 20,000 newly generated, bytecode-validated programs from SplitMix64 seed `20261206`. The harness recorded 300,874 canonical-state comparisons, in…
+- [C-0011](../claims/C-0011.md) · computation, checked · On 2026-12-06, for all 256 pairs `A,B ∈ [0,15]`, the test initialized `A+B` input entities and attempted to allocate `B` result entities under the 32-entity limit. Exactly 207 programs halted successfully and 49 returned an explicit out-of-memory error. This…
+- [C-0012](../claims/C-0012.md) · computation, checked · On 2026-12-06, the six-instruction backend matched independent results for 32 unary increment/decrement cases, two conditional cases, 16 two-counter CM2 initial configurations, and all 4,608 directed three-vertex reachability queries. The CM2 tests compared s…
+- [C-0013](../claims/C-0013.md) · computation, checked · On 2026-12-06, each of five fresh Linux x86-64 processes performed 10 warmups and 100 measured repetitions for each of five workloads, yielding 500 samples per workload. The benchmark separately recorded construction, bytecode loading, decoding, state initial…
 
 ## Open questions
 
@@ -38,6 +42,7 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0009](../questions/Q-0009.md) | Which current REL prototypes share a precise core semantics suitable for a frozen baseline? | proposed | data | Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementati… |
 | [Q-0010](../questions/Q-0010.md) | Can one frozen REL core faithfully model five cases in each of three domains? | proposed | data | After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical spec… |
+| [Q-0012](../questions/Q-0012.md) | Can two-edge relational chains be evaluated without adding REL instructions? | proposed | data | Represent three entities and two relation labels. Each entity-label cell contains no target or one of the three entities, giving 64 possible partial functions per label. Test all 64 × 64 relation pairs and all nine star… |
 
 ## Iterations under way
 
@@ -49,6 +54,6 @@ Nothing.
 
 ## Latest released changes
 
-**0.1.0 (2026-12-05)**
+**0.2.0 (2026-12-06)**
 
-- [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
+- [neutral] ASM-002 replaces active prototype-engine development with a bounded C17/x86-64 Assembly conformance test; it records finite backend results without overturning historical prototype claims or the cross-domain hypothesis (D-0004, D-0005).

@@ -4,7 +4,7 @@
 
 REL research team
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -21,6 +21,8 @@ REL research team
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
 | [D-0002](../decisions/D-0002.md) | Adopt a falsifiable, bounded REL modeling hypothesis | 2026-12-05 |
 | [D-0003](../decisions/D-0003.md) | Select thermodynamics and statistical mechanics for the pilot | 2026-12-05 |
+| [D-0004](../decisions/D-0004.md) | Adopt ASM-002 as the next REL research direction | 2026-12-06 |
+| [D-0005](../decisions/D-0005.md) | Accept the bounded ASM-002 conformance result and defer to binary relational chains | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -37,6 +39,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0007](../claims/C-0007.md) | Pilot encodings and invariants capture the behavior being compared | assumption | assumed | unknown | not compared |
 | [C-0008](../claims/C-0008.md) | Pilot cost accounting can attribute complete representation and execution costs | assumption | assumed | unknown | not compared |
 | [C-0009](../claims/C-0009.md) | A tenfold byte reduction is reached in three pilot domain families | conjecture | open | unknown | not compared |
+| [C-0010](../claims/C-0010.md) | C17 and x86-64 Assembly REL steps matched across the ASM-002 20,000-program campaign | computation | checked | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | The ASM-002 linked-entity addition test yielded 207 successes and 49 explicit capacity errors | computation | checked | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | The ASM-002 unary, conditional, CM2, and directed reachability workloads matched independent oracles | computation | checked | unknown | not compared |
+| [C-0013](../claims/C-0013.md) | ASM-002 collected 500 benchmark measurements per workload with separate execution and setup costs | computation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -46,3 +52,4 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0009](../questions/Q-0009.md) | Which current REL prototypes share a precise core semantics suitable for a frozen baseline? | proposed | data | Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementati… |
 | [Q-0010](../questions/Q-0010.md) | Can one frozen REL core faithfully model five cases in each of three domains? | proposed | data | After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical spec… |
+| [Q-0012](../questions/Q-0012.md) | Can two-edge relational chains be evaluated without adding REL instructions? | proposed | data | Represent three entities and two relation labels. Each entity-label cell contains no target or one of the three entities, giving 64 possible partial functions per label. Test all 64 × 64 relation pairs and all nine star… |
