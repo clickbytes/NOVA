@@ -38,7 +38,6 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | T-0002 Document the REL language model and worked examples |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
 
 ## Recent versions

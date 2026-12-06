@@ -36,6 +36,8 @@ The executor rejects unknown source fields, unknown targets, duplicate targets, 
 
 The baseline AST supports finite numeric literals, field references, and binary `add`, `multiply`, and `divide`. An experimental fork adds Boolean literals, strict equality, and lazy `choose(condition, whenTrue, whenFalse)`. A separate fork accepts BigInt literals and exact BigInt arithmetic. Neither fork has a parser for REL text, and neither is yet the normative shared runtime for all prototypes.
 
+The compiled counter fragment combines the conditional and BigInt forks. It uses JavaScript objects as an AST representation, with a JavaScript compiler building the expression tree. This is an executable encoding of the fragment, not a textual REL grammar.
+
 ## 3. Executable AST examples
 
 The following JavaScript constructs an update from position and velocity. The code is executable against `rel-motion-core.js`:
@@ -75,6 +77,30 @@ const phase2 = R.execute(phase1, [
 ```
 
 This is explicit Euler ordering: position uses the updated velocity because it is a later phase. A midpoint method needs further phases and a documented numerical rule. Composition is not automatically equivalent to simultaneous evaluation.
+
+### Conditional expression and a counter branch
+
+The conditional AST fork evaluates `choose` lazily. This example compiles a three-instruction counter program and executes one transition from both the zero and positive branches:
+
+```js
+const C = require('./rel-counter-compiler.js');
+const R = require('./rel-motion-core-bigint.js');
+
+const program = [
+  { op: 'decjz', counter: 'c1', zero: 1, nonzero: 2 },
+  { op: 'halt' },
+  { op: 'halt' }
+];
+const rules = C.compile(program, R, true);
+
+const zero = R.execute({ pc: 0, c1: 0n, c2: 0n }, rules).state;
+// { pc: 1, c1: 0n, c2: 0n }
+
+const positive = R.execute({ pc: 0, c1: 1n, c2: 0n }, rules).state;
+// { pc: 2, c1: 0n, c2: 0n }
+```
+
+Both updates read the original snapshot. In the zero branch, the counter is preserved. In the positive branch, the counter is decremented and the nonzero target is selected. `pc` is represented by a JavaScript Number in this implementation, while counters are BigInt. The compiler's convenience `run` function always starts at `pc = 0`; calling `compile` and the executor directly permits a caller-supplied valid `pc`.
 
 ## 4. Proposed human-readable notation
 
@@ -132,9 +158,11 @@ A name for a composition does not make it a new core primitive. Each definition 
 
 The first U1 adapter stores `pc`, `c1`, and `c2` in a JavaScript object and selects instructions using JavaScript. A later compiler builds nested conditional ASTs from a finite instruction array. Its bounded tests agree with a separate direct interpreter, and the proof in `proofs/COUNTER_COMPILER_SIMULATION.md` establishes a one-step correspondence under the stated AST semantics. The implementation uses BigInt for exact finite counter values. Compilation, program storage, and the run observer are still host code, and BigInt is limited by available resources. This result is not a proof that the full REL project is Turing-complete.
 
+The CM2 translation and its terminal-sentinel convention are proved in [proofs/CM2_REL_TRANSLATION.md](../proofs/CM2_REL_TRANSLATION.md). The theorem applies to the abstract counter-source semantics and composes with the AST compiler simulation. The compiler creates three nested selector expressions (`pc`, `c1`, `c2`) across the finite instruction table. For a table of `m` entries and active counter `pc = p`, the evaluator performs exactly `6(p+1)` outer selector operations under the runtime's operation counter, plus at most five operations for the selected instruction. This gives Θ(m) worst-case selector work per transition and O(m) AST construction/size; [the proof](../proofs/COUNTER_COMPILER_SIMULATION.md) derives the count. These source-level counts omit BigInt bit costs and other host costs. No measured comparison currently establishes an advantage over a direct interpreter.
+
 ### Dry friction and collision
 
-The friction and collision prototypes state domain laws in JavaScript above the generic motion executor. They are mechanics experiments, not evidence that force laws are built into REL. Their test scope and limitations are documented with the experiment artifacts.
+The friction and collision prototypes state domain laws in JavaScript rather than compiling those laws into the generic motion executor. The friction experiment handles static friction, kinetic friction, stopping/restarting, and bounded step acceptance; the collision experiment handles a single 1D two-body impulse, including contact at the start of a step. Their tests are evidence for the checked cases, not a proof of physical correctness or evidence that these domain laws are built into REL.
 
 ## 7. What must be specified before calling this a language
 

@@ -49,6 +49,25 @@ All field expressions read the same source snapshot, so the resulting tuple is e
 
 By induction on the number of executed nonhalting steps, compiled AST execution and the source machine have identical configurations after every finite number of steps, as long as both start from the same valid configuration and integer operations are exact. A HALT observer reports the same terminal instruction. A step budget reports the same prefix and must remain distinct from HALT.
 
+## Static cost of the nested selector compiler
+
+Let the compiled program contain `m` instruction entries, and let a valid current program counter be `p`, where `0 ≤ p < m`. The compiler wraps each of the three output expressions (`pc`, `c1`, `c2`) once per table entry. Because entries are wrapped in descending order, evaluation tests `pc = 0`, then `pc = 1`, and so on through `pc = p`, where the selected branch is taken. Each test evaluates one `equal` operation and one outer `choose` operation. Therefore the three output expressions perform exactly `3(p+1)` selector equalities and `3(p+1)` outer choices: `6(p+1)` operations under the `operations` counter in `rel-motion-core-conditional.js` or `rel-motion-core-bigint.js`.
+
+The selected instruction adds a constant amount under that same metric:
+
+| Selected instruction | Additional counted operations |
+| --- | ---: |
+| `INC` | 1 (`add`) |
+| `DECJZ`, zero branch | 4 (two `equal`, two inner `choose`) |
+| `DECJZ`, nonzero branch | 5 (the zero-branch count plus one `add`) |
+| `HALT`, if called directly | 0 |
+
+Thus a nonhalting compiled transition has an exact dispatch cost of `6(p+1)` and total counted AST operations between `6(p+1)+1` and `6(p+1)+5`. The worst case over valid program counters is Θ(m) operations per compiled transition. Over a run of `T` executed transitions with counters `p_0, …, p_{T-1}`, selector work is exactly `6 Σ_t (p_t+1)`, hence at most `6mT` counted selector operations. The compiler constructs three length-`m` selector chains and a constant-sized action per table entry, so its AST size and construction time are O(m).
+
+These are source-level operation counts, not wall-clock benchmark results. They exclude JavaScript object allocation/copy costs, parsing/encoding, output recovery, verification, and the bit cost of BigInt arithmetic. No measured comparison against a direct interpreter has yet been made.
+
+The runtime-counter formulas are checked for five program-counter positions and five instruction/branch cases by `node REL_PROJECT_HANDOFF/prototypes/rel-counter-cost-test.js`. This checks instrumentation against the static count; it is not a timing benchmark.
+
 ## Limits
 
 The proof is conditional on the expression semantics above and on compiler construction. The JavaScript implementation represents counters with BigInt, which is exact for executed finite values but constrained by physical memory and runtime. The proof does not establish that the generic REL core contains an abstract infinite natural-number domain, that arbitrary REL computations reduce to this fragment, or that the two-counter source model is universal. A separate source establishing universality of the exact source instruction set and a formal account of the core semantics would be required for a Turing-completeness theorem.
