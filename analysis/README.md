@@ -15,6 +15,10 @@ How a reader reproduces each number. Every calculation the records or the manusc
 
 One table row per calculation, with these columns: the claim, the script, its inputs, the command, and what a run verifies.
 
+The cross-domain programme is specified in [REL_RESEARCH_ROADMAP.md](REL_RESEARCH_ROADMAP.md); measurement and reporting rules are in [REL_COMPARISON_PROTOCOL.md](REL_COMPARISON_PROTOCOL.md).
+
+The exploratory sampler is `analysis/select_discoveries.py`. It reads `data/discovery_pool.tsv`; each run requires an explicit seed and writes a JSON manifest with the pool SHA-256, Python version, selected candidates, reasons, and reference models. No discovery sample has been run or treated as pilot evidence. Record the exact seed, count, command, and output path for each run.
+
 
 ## Simulations
 

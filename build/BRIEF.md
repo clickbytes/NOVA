@@ -8,12 +8,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 2: 1 reported, 1 derived |
-| Questions | 1 open or proposed, of 8 |
-| Decisions | 1 in force, 0 superseded |
-| Iterations | 6: 6 closed |
+| Claims | 9: 3 assumed, 1 reported, 1 derived, 4 open |
+| Questions | 2 open or proposed, of 10 |
+| Decisions | 3 in force, 0 superseded |
+| Iterations | 7: 7 closed |
 | Sources | 1: 1 fulltext |
-| Open tasks | 2, of which 1 wait for a decision or for someone outside |
+| Open tasks | 1, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 0 against, 0 for, 1 neutral |
 
 ## What has been overturned
@@ -24,12 +24,20 @@ Nothing yet.
 
 - [C-0001](../claims/C-0001.md) · theorem, reported · Dudenhefner (2022) reports that the halting problem for CM2 machines with `inc_c` (increment and advance) and `dec_c q` (zero: advance; nonzero: decrement and jump to `q`) is undecidable. This is a literature-reported result, not a result proved by the REL pr…
 - [C-0002](../claims/C-0002.md) · theorem, derived · For every finite Dudenhefner CM2 program and every configuration, the translation defined in the proof produces a valid REL counter-source program and configuration that preserve each transition and halting status. The translation is total and effective. This…
+- [C-0003](../claims/C-0003.md) · conjecture, open · For a preregistered pilot of five models in each of three domain families, one fixed finite REL core with domain-independent semantics can represent and execute every required model without adding problem-specific core primitives during the pilot, while match…
+- [C-0004](../claims/C-0004.md) · conjecture, open · The same frozen REL core semantics and reusable domain definitions can represent all 15 preregistered pilot cases across combinatorial/relational models, classical mechanics, and thermodynamics/statistical mechanics, without adding a problem-specific core pri…
+- [C-0005](../claims/C-0005.md) · conjecture, open · For every required case in the preregistered 15-case pilot, REL reproduces the independent reference outputs within the per-output tolerance fixed before execution and passes all declared invariants.
+- [C-0006](../claims/C-0006.md) · assumption, assumed · For each eligible pilot case, its conventional reference implementation or concise mathematical specification represents the declared model behavior independently of the REL runtime, compiler, adapters, and implementation.
+- [C-0007](../claims/C-0007.md) · assumption, assumed · Each pilot case's canonical input encoding, units, observable outputs, declared invariants, and preregistered tolerances specify all behavior relevant to its comparison.
+- [C-0008](../claims/C-0008.md) · assumption, assumed · The pilot can account for each required representation and execution component in a declared category, including shared definitions, adapters, inputs, runtime/compiler setup, execution, memory, output recovery, and verification, without silently omitting or d…
+- [C-0009](../claims/C-0009.md) · conjecture, open · For each of three selected pilot domain families, the median across five cases of the conventional-reference to REL amortized complete-package UTF-8 byte ratio is at least 10, with adapters and shared definitions included. Standalone totals are also reported.
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0009](../questions/Q-0009.md) | Which current REL prototypes share a precise core semantics suitable for a frozen baseline? | proposed | data | Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementati… |
+| [Q-0010](../questions/Q-0010.md) | Can one frozen REL core faithfully model five cases in each of three domains? | proposed | data | After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical spec… |
 
 ## Iterations under way
 
@@ -37,8 +45,10 @@ None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
+Nothing.
 
 ## Latest released changes
 
-Nothing released yet.
+**0.1.0 (2026-12-05)**
+
+- [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.

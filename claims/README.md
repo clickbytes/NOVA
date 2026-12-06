@@ -8,3 +8,10 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | --- | --- | --- | --- | --- | --- |
 | [C-0001](../claims/C-0001.md) | CM2 halting is undecidable for the instruction set defined by Dudenhefner (2022) | theorem | reported | known | found |
 | [C-0002](../claims/C-0002.md) | Every Dudenhefner CM2 machine has an effective step-preserving translation into the REL counter source format | theorem | derived | reformulation | found in part |
+| [C-0003](../claims/C-0003.md) | One frozen REL core can faithfully model preregistered cases across domains | conjecture | open | unknown | not compared |
+| [C-0004](../claims/C-0004.md) | REL reuses the same core semantics across the selected pilot domains | conjecture | open | unknown | not compared |
+| [C-0005](../claims/C-0005.md) | REL pilot outputs and declared invariants match independent references | conjecture | open | unknown | not compared |
+| [C-0006](../claims/C-0006.md) | Independent references specify the intended behavior of pilot cases | assumption | assumed | unknown | not compared |
+| [C-0007](../claims/C-0007.md) | Pilot encodings and invariants capture the behavior being compared | assumption | assumed | unknown | not compared |
+| [C-0008](../claims/C-0008.md) | Pilot cost accounting can attribute complete representation and execution costs | assumption | assumed | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | A tenfold byte reduction is reached in three pilot domain families | conjecture | open | unknown | not compared |
