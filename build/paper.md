@@ -4,7 +4,7 @@
 
 REL research team
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -21,6 +21,7 @@ REL research team
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
 | [D-0002](../decisions/D-0002.md) | Adopt a falsifiable, bounded REL modeling hypothesis | 2026-12-05 |
 | [D-0003](../decisions/D-0003.md) | Select thermodynamics and statistical mechanics for the pilot | 2026-12-05 |
+| [D-0004](../decisions/D-0004.md) | Adopt ASM-002 as the next REL research direction | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -46,3 +47,4 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0009](../questions/Q-0009.md) | Which current REL prototypes share a precise core semantics suitable for a frozen baseline? | proposed | data | Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementati… |
 | [Q-0010](../questions/Q-0010.md) | Can one frozen REL core faithfully model five cases in each of three domains? | proposed | data | After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical spec… |
+| [Q-0011](../questions/Q-0011.md) | Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine? | open | data | Freeze the semantics and bytecode before implementation. Compare independent outcomes for all six opcodes, invalid bytecode, allocation failure, budget exhaustion, natural program exhaustion, HALT, and repeated terminal… |

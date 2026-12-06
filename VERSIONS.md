@@ -8,4 +8,4 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.1.0 | 2026-12-05 | [I-0001](iterations/I-0001.md) | Q-0002 Does the snapshot executor implement order-independent simultaneous swaps? | The result supports order-independent simultaneous assignment for existing fields in this executor. | yes | neutral | [v0.1.0](https://github.com/clickbytes/NOVA/tree/v0.1.0) | [notes](https://github.com/clickbytes/NOVA/releases/tag/v0.1.0) |
 
-No version is in progress.
+In progress: version 0.2.0, on the branch `version/0.2`; not released.

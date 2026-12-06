@@ -10,5 +10,4 @@ authors:
   - name: "REL research team"
 repository-code: "https://github.com/clickbytes/NOVA"
 license: CC-BY-4.0
-version: "0.1.0"
-date-released: "2026-12-05"
+version: "0.2.0"

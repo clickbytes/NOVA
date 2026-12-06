@@ -13,7 +13,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.1.0**, released 2026-12-05.
+**Version 0.2.0**, in progress, draft: this is not a release. The last released version is 0.1.0, on 2026-12-05.
 
 ## What is happening now
 
@@ -21,9 +21,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
   - Decision: D-0002 adopts the initial formulation and answers Q-0001.
   - Direction of its changes: neutral
+- Under way: [I-0008](iterations/I-0008.md) Test semantic agreement between independent C17 and x86-64 Assembly REL executors · running · on the branch `version/0.2`
 - Recommended next: [Q-0009](questions/Q-0009.md) Which current REL prototypes share a precise core semantics suitable for a frozen baseline?
   - Needs: data
-  - To be worked on the branch `version/0.2`
+  - To be worked on the branch `version/0.3`
 
 ## What has been overturned
 
@@ -47,7 +48,7 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>T-0002 Document the REL language model and worked examples |
+| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>Q-0011 Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine?<br>T-0002 Document the REL language model and worked examples |
 
 ## Recent versions
 

@@ -2,16 +2,16 @@
 
 # Brief
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
 | Claims | 9: 3 assumed, 1 reported, 1 derived, 4 open |
-| Questions | 2 open or proposed, of 10 |
-| Decisions | 3 in force, 0 superseded |
-| Iterations | 7: 7 closed |
+| Questions | 3 open or proposed, of 11 |
+| Decisions | 4 in force, 0 superseded |
+| Iterations | 8: 1 running, 7 closed |
 | Sources | 1: 1 fulltext |
 | Open tasks | 1, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 0 against, 0 for, 1 neutral |
@@ -38,10 +38,11 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0009](../questions/Q-0009.md) | Which current REL prototypes share a precise core semantics suitable for a frozen baseline? | proposed | data | Inventory the candidate core's values, AST forms, primitive operations, evaluation order, snapshot writes, conditional behavior, sequencing, errors, halting, and resource limits against the exact checked-in implementati… |
 | [Q-0010](../questions/Q-0010.md) | Can one frozen REL core faithfully model five cases in each of three domains? | proposed | data | After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical spec… |
+| [Q-0011](../questions/Q-0011.md) | Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine? | open | data | Freeze the semantics and bytecode before implementation. Compare independent outcomes for all six opcodes, invalid bytecode, allocation failure, budget exhaustion, natural program exhaustion, HALT, and repeated terminal… |
 
 ## Iterations under way
 
-None.
+- [I-0008](../iterations/I-0008.md) · running · Test semantic agreement between independent C17 and x86-64 Assembly REL executors · on Q-0011
 
 ## What waits for a decision or for someone outside
 

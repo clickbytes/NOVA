@@ -20,6 +20,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After Q-0009 defines the candidate core and D-0003 fixes the third family, freeze a 15-row manifest before computation. Each row must include canonical inputs, a conventional implementation and concise mathematical specification, units, outputs, invariants, fixed tolerances, hard-to-compress cases, checksums, and the complete-cost categories in `analysis/REL_COMPARISON_PROTOCOL.md`. Record the iteration prediction before running the first case. Compare every output with its independent reference and publish all cases, including failures. Answer positively for fidelity/transfer only if all eligible cases match and no problem-specific core primitive or hidden host transition is required; answer negatively on a counterexample. Record the compactness result separately under C-0009 and report it as inconclusive if required costs are unavailable.
 
+## Q-0011 · Can independent C17 and x86-64 Assembly REL executors match step by step for the frozen six-instruction machine?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0011.md)
+
+**What would close it.** Freeze the semantics and bytecode before implementation. Compare independent outcomes for all six opcodes, invalid bytecode, allocation failure, budget exhaustion, natural program exhaustion, HALT, and repeated terminal steps. Compare canonical C and ASM state after every step: PC, registers, entity identities, relations, status, instruction counters, and costs. Run the 256 addition pairs, the listed unary, conditional, CM2 and graph workloads against independent oracles, and exactly 20,000 generated programs using SplitMix64 seed `20261206`. Publish actual step-comparison counts, opcode and branch coverage, and the smallest counterexample for each divergence. ASM-002 closes positively only if every required case passes, all generated comparisons agree, both sanitizers pass on C, the separate Assembly ABI review passes, the benchmark and memory measurements are reported, and Linux x86-64 CI is added. Otherwise preserve failures, close negatively or inconclusively according to the observed failure, and do not start ASM-003. The unavailable original archive and seed remain unverified; its reported 20,000 programs and 90,012 comparisons are not evidence for this campaign.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
