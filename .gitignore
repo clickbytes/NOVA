@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 dist/
 external/
+native/build/
 # Private agent handoff notes are not part of the public repository.
 REL_PROJECT_HANDOFF.md
 # build/BRIEF.md and build/paper.md are generated and tracked; printed editions are not.

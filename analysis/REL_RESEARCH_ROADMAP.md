@@ -14,6 +14,27 @@ Compactness is a representation-size result. A byte reduction is not a runtime s
 
 ## Order of work
 
+The next iteration is redirected by [D-0004](../decisions/D-0004.md) to the bounded ASM-002 conformance experiment in [Q-0011](../questions/Q-0011.md). This work precedes the cross-domain pilot and does not answer [Q-0009](../questions/Q-0009.md) or [Q-0010](../questions/Q-0010.md). Existing prototype work remains historical or reference material.
+
+### ASM-002 architecture stages
+
+| # | Stage | Status in this iteration |
+| ---: | --- | --- |
+| 1 | Preserve prompt prototypes and their counterexamples as historical artifacts | Existing artifacts retained; no old claim status changed |
+| 2 | Freeze the six instruction signatures, state limits, errors, and termination | Specified in [the backend semantics](../docs/REL_VM_ASM002.md) |
+| 3 | Define portable bytecode and reserved fields | Specified as a 20-byte header and 16-byte instructions |
+| 4 | Decode and validate the complete bytecode before execution | C decoder implemented; full edge validation pending |
+| 5 | Implement an independent C17 reference step | Implemented; sanitizer and full-suite results pending |
+| 6 | Implement GNU Intel-syntax System V AMD64 step | Implemented; separate ABI review pending |
+| 7 | Compare canonical states after each step | Harness implemented; complete campaign pending |
+| 8 | Check edge cases and independent workload oracles | Harness includes arithmetic, unary, conditional, CM2, and graph cases; full run pending |
+| 9 | Run a new 20,000-program SplitMix64 campaign | Generator and seed are fixed; full run pending |
+| 10 | Measure memory, instruction costs, and workload timings | Measurement harness implemented; five-process results pending |
+| 11 | Run C sanitizers, review handwritten Assembly, and add Linux x86-64 CI | Pending |
+| 12 | Publish semantics, results, and read-only trace view; report deferred frontends | Documentation and view pending; Go, C#, and text assembly deferred |
+
+After ASM-002, resume the following roadmap only if its recorded decision warrants it:
+
 1. **Specify the current boundary.** Take [Q-0009](../questions/Q-0009.md) first. Inventory the operations and value semantics actually shared by current prototypes, separate them from adapters and independent host implementations, and record missing constructs before proposing any new primitive.
 2. **Freeze the baseline and comparison.** Preserve the existing source snapshot in `REL_PROJECT_HANDOFF/verification/SHA256SUMS.txt`. Hash the exact candidate core and each case input/reference used later. Use [the comparison protocol](REL_COMPARISON_PROTOCOL.md); do not change encodings, reference versions, tolerances, or cost categories after observing a result.
 3. **Run the confirmatory pilot.** [Q-0010](../questions/Q-0010.md) covers five examples in each of three families: combinatorial/relational models, classical mechanics, and thermodynamics/statistical mechanics as the selected third family (D-0003). Freeze all 15 cases, including hard-to-compress examples, before execution. Publish every case and ratio, including failures.

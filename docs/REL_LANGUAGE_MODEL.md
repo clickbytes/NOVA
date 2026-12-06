@@ -1,6 +1,6 @@
 # REL Language Model: Current Core, Proposed Notation, and Examples
 
-**Status:** working model description, not a normative language specification. The repository contains several related prototypes, not one integrated REL interpreter. This document distinguishes executable behavior from proposed human-readable notation.
+**Status:** working model description, not a normative language specification. The repository retains several historical prototypes and now has a separate bounded C17/x86-64 ASM-002 experimental backend. The backend's frozen semantics are specified in [REL_VM_ASM002.md](REL_VM_ASM002.md); it does not unify or replace the historical prototypes.
 
 ## 1. Research goal and current boundary
 
@@ -163,3 +163,7 @@ Until these are supplied, call the artifacts REL experiments or prototypes, and 
 - Are function definitions pure expressions, state transformations, or both with distinct types?
 - What is the smallest explicit condition mechanism needed to encode the two-counter instruction set without host-language dispatch?
 - Which cost model is the project's primary comparison, and which costs must always be reported separately?
+
+## 10. ASM-002 backend boundary
+
+ASM-002 implements exactly six instructions over fixed limits in two independent step functions. Its finite entity table, bytecode, and terminal errors are an empirical conformance target, not a target memory architecture for NOVA. The browser only displays JSON traces produced by the native harness. Passing its finite campaign would not establish universal equivalence, a correct shared specification, or computational universality. The cross-domain pilot in the research roadmap remains a separate question.
