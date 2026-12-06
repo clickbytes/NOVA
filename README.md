@@ -13,7 +13,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.1.0**, in progress, draft: this is not a release. No version has been released yet.
+**Version 0.1.0**, released 2026-12-05.
 
 ## What is happening now
 
@@ -36,7 +36,7 @@ Nothing has been refuted yet.
 - [C-0001](claims/C-0001.md) · theorem, reported · Dudenhefner (2022) reports that the halting problem for CM2 machines with `inc_c` (increment and advance) and `dec_c q` (zero: advance; nonzero: decrement and jump to `q`) is undecidable.
 - [C-0002](claims/C-0002.md) · theorem, derived · For every finite Dudenhefner CM2 program and every configuration, the translation defined in the proof produces a valid REL counter-source program and configuration that preserve each transition and halting status.
 - [C-0003](claims/C-0003.md) · conjecture, open · For a preregistered pilot of five models in each of three domain families, one fixed finite REL core with domain-independent semantics can represent and execute every required model without adding problem-specific core primitives during th…
-- [C-0004](claims/C-0004.md) · conjecture, open · The same frozen REL core semantics and reusable domain definitions can represent all 15 preregistered pilot cases across combinatorial/relational models, classical mechanics, and the third family selected in T-0003, without adding a proble…
+- [C-0004](claims/C-0004.md) · conjecture, open · The same frozen REL core semantics and reusable domain definitions can represent all 15 preregistered pilot cases across combinatorial/relational models, classical mechanics, and thermodynamics/statistical mechanics, without adding a probl…
 - [C-0005](claims/C-0005.md) · conjecture, open · For every required case in the preregistered 15-case pilot, REL reproduces the independent reference outputs within the per-output tolerance fixed before execution and passes all declared invariants.
 - [C-0006](claims/C-0006.md) · assumption, assumed · For each eligible pilot case, its conventional reference implementation or concise mathematical specification represents the declared model behavior independently of the REL runtime, compiler, adapters, and implementation.
 - [C-0007](claims/C-0007.md) · assumption, assumed · Each pilot case's canonical input encoding, units, observable outputs, declared invariants, and preregistered tolerances specify all behavior relevant to its comparison.
@@ -47,12 +47,13 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>T-0002 Document the REL language model and worked examples<br>T-0004 Run the pre-release suite and close version 0.1.0 |
-| author | T-0003 Choose the third domain family for the 15-case REL pilot |
+| data (the project can do these unaided) | Q-0009 Which current REL prototypes share a precise core semantics suitable for a frozen baseline?<br>Q-0010 Can one frozen REL core faithfully model five cases in each of three domains?<br>T-0002 Document the REL language model and worked examples |
 
 ## Recent versions
 
-No version has been released yet.
+| Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.1.0 | 2026-12-05 | [I-0001](iterations/I-0001.md) | Q-0002 Does the snapshot executor implement order-independent simultaneous swaps? | The result supports order-independent simultaneous assignment for existing fields in this executor. | yes | neutral | [v0.1.0](https://github.com/clickbytes/NOVA/tree/v0.1.0) | [notes](https://github.com/clickbytes/NOVA/releases/tag/v0.1.0) |
 
 ## What to read
 

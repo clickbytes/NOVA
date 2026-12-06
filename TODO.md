@@ -6,12 +6,11 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-- [T-0003](tasks/T-0003.md) · Choose the third domain family for the 15-case REL pilot · needs author · raised in 0.1.0
+Nothing.
 
 ## Work the project can do unaided
 
 - [T-0002](tasks/T-0002.md) · Document the REL language model and worked examples · needs data · raised in 0.1.0
-- [T-0004](tasks/T-0004.md) · Run the pre-release suite and close version 0.1.0 · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 
@@ -23,4 +22,4 @@ Nothing.
 
 ## Closed
 
-1 done.
+3 done.
